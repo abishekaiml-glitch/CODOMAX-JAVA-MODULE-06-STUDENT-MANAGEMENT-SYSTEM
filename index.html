@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🎓 EduManage</h2>
+    <p class="menu-title">MAIN MENU</p>
+    <a class="active" href="#">Dashboard</a>
+    <a href="#students">Students</a>
+    <a href="#add">Add Student</a>
+</div>
+
+<div class="main">
+    <header>
+        <div>
+            <h1>Student Dashboard</h1>
+            <p>Manage your student records easily.</p>
+        </div>
+        <button onclick="showForm()">+ Add Student</button>
+    </header>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Total Students</h3>
+            <h1 id="totalStudents">0</h1>
+        </div>
+        <div class="card">
+            <h3>Courses</h3>
+            <h1 id="totalCourses">0</h1>
+        </div>
+        <div class="card">
+            <h3>System Status</h3>
+            <h1>Active</h1>
+        </div>
+    </section>
+
+    <section class="form-section" id="add">
+        <h2 id="formTitle">Add New Student</h2>
+        <form id="studentForm">
+            <input type="hidden" id="studentId">
+
+            <input type="text" id="name" placeholder="Student Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="text" id="course" placeholder="Course Name" required>
+
+            <button type="submit">Save Student</button>
+            <button type="button" class="cancel" onclick="resetForm()">Cancel</button>
+        </form>
+    </section>
+
+    <section class="table-section" id="students">
+        <div class="table-header">
+            <h2>Student Records</h2>
+            <input type="text" id="search" placeholder="Search students...">
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTable"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
